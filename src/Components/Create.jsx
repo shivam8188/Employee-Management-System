@@ -41,7 +41,7 @@ const Create = () => {
     <div className={style.container}>
       <div className={style.card}>
         <div className={style.title}>Create Employee</div>
-        <div className={style.subtitle}>Add a new employee record</div>
+        <div className={style.subtitle}>Add a new Employee Record</div>
 
         <form onSubmit={formHandler}>
           <div className={style.field}>

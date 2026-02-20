@@ -45,14 +45,14 @@ const Read = () => {
       </div>
 
       <div className={style.grid}>
-        {data.map((eachData) => (
+        {data.map((eachData, index) => (
           <div className={style.empCard} key={eachData.id}>
             <div className={style.empHead}>
               <div>
                 <div className={style.empName}>{eachData.name}</div>
                 <div className={style.empCompany}>{eachData.company}</div>
               </div>
-              <div className={style.empMeta}>#{eachData.id}</div>
+              <div className={style.empMeta}>#{index + 1}</div>
             </div>
 
             <div style={{marginTop:6, color:'#cbd5e1'}}>Salary: <strong style={{color:'#e6eef6'}}>₹{eachData.salary}</strong></div>
