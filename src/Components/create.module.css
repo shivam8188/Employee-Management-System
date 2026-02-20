@@ -1,57 +1,86 @@
-* {
-  padding: 0px;
-  margin: 0px;
-  box-sizing: border-box;
-}
-#myForm {
-  height: 700px;
-  width: 100%;
-  /* background-color: rgb(33, 28, 28); */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-h2 {
-  padding-bottom: 20px;
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#94a3b8;
+  --accent:#06b6d4;
+  --accent-2:#7c3aed;
+  --success:#10b981;
+  --danger:#ef4444;
 }
 
-#myForm > form {
-  height: 420px;
-  width: 320px;
-  background-color: rgb(142, 181, 196);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  line-height: 30px;
-  border-radius: 5px;
-  box-shadow: 0px 0px 10px rgb(194, 235, 244);
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#071428 0%, #071a2b 100%);color:#e6eef6}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
 }
-#myForm > form > label {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 16px;
-  padding-top: 1px;
+
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.04);
+  width:380px;
+  padding:28px;
+  border-radius:12px;
+  box-shadow:0 8px 30px rgba(2,6,23,0.6);
 }
-#myForm > form > input {
-  width: 250px;
-  height: 30px;
-  outline: none;
-  font-size: 15px;
-  border-radius: 5px;
-  padding-left: 5px;
-  border-style: none;
+
+.title{
+  font-size:20px;
+  color:#f8fafc;
+  margin-bottom:14px;
+  letter-spacing:0.2px;
 }
-#myForm > form > button {
-  width: 100px;
-  height: 30px;
-  font-size: 15px;
-  margin-top: 15px;
-  font-family: Arial, Helvetica, sans-serif;
-  border-radius: 5px;
-  background-color: rgb(45, 203, 203);
-  margin-top: 12px;
+
+.subtitle{font-size:13px;color:var(--muted);margin-bottom:18px}
+
+.field{display:flex;flex-direction:column;margin-bottom:12px}
+.label{font-size:12px;color:var(--muted);margin-bottom:6px}
+.input{
+  height:42px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:#e6eef6;outline:none;font-size:14px
 }
-#myForm > form > button:hover {
-  background-color: rgb(17, 224, 27);
-  color: rgb(23, 21, 21);
+.input:focus{box-shadow:0 0 0 4px rgba(6,182,212,0.08);border-color:var(--accent)}
+
+.actions{display:flex;gap:12px;justify-content:flex-end;margin-top:8px}
+.btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+.btnPrimary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+.btnSecondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+.btn:hover{transform:translateY(-1px);transition:all .15s ease}
+
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;width:100%;max-width:980px;margin:18px auto;padding:0 20px
 }
+.empCard{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(2,6,23,0.5);}
+.empHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.empName{font-weight:700;color:#f8fafc}
+.empCompany{font-size:12px;color:var(--muted)}
+.empMeta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}
+.actionsSmall{display:flex;gap:8px;margin-top:12px}
+.btnEdit{background:linear-gradient(90deg,#f59e0b,#f97316);color:#071428;padding:8px 10px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+.btnDelete{background:linear-gradient(90deg,#ef4444,#f43f5e);color:white;padding:8px 10px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+
+/* responsive tweaks */
+@media (max-width:420px){.card{width:100%;padding:20px}.grid{padding:0 12px}}
+
+/* Mobile / small tablets */
+@media (max-width:720px){
+  .grid{grid-template-columns:repeat(1,1fr);gap:12px;padding:0 12px}
+  .empCard{padding:14px}
+  .empMeta{font-size:12px}
+}
+
+@media (max-width:480px){
+  .title{font-size:18px}
+  .subtitle{font-size:12px}
+  .input{height:44px;padding:10px}
+  .actions{flex-direction:column;align-items:stretch}
+  .actions .btn{width:100%}
+  .actionsSmall{flex-direction:column;gap:8px}
+  .actionsSmall .btnEdit,.actionsSmall .btnDelete{width:100%;text-align:center}
+  .empHead{flex-direction:row;gap:8px}
+}
+
+.pageHeader{padding:18px 18px 6px 18px}

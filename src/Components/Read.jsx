@@ -1,13 +1,13 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import "./create.module.css";
+import style from "./create.module.css";
 const Read = () => {
   const [data, setData] = useState([]);
   //to get the data on read page
   function getData() {
     axios
-      .get("https://64eed0f7219b3e2873c384fb.mockapi.io/api/crud-operation")
+      .get("https://6997f6a8d66520f95f162512.mockapi.io/api/v1/crud-operation")
       .then((res) => {
         console.log(res.data);
         setData(res.data);
@@ -17,7 +17,7 @@ const Read = () => {
   function handleDelete(id) {
     axios
       .delete(
-        `https://64eed0f7219b3e2873c384fb.mockapi.io/api/crud-operation/${id}`
+        `https://6997f6a8d66520f95f162512.mockapi.io/api/v1/crud-operation/${id}`
       )
       .then(() => {
         getData();
@@ -38,50 +38,34 @@ const Read = () => {
   }, []);
 
   return (
-    <div style={{color:"black"}}>
-      <h1>Read Operation</h1>
-      <table class="table">
-        <thead>
-          <tr >
-            <th scope="col">id</th>
-            <th scope="col">Name</th>
-            <th scope="col">Salary</th>
-            <th scope="col">Company</th>
-            <th scope="col"></th>
-            <th scope="col"></th>
-          </tr>
-        </thead>
+    <div>
+      <div className={style.pageHeader}>
+        <h1 style={{margin:0,color:'#f8fafc'}}>Employees</h1>
+        <div style={{color:'#94a3b8',marginTop:6}}>Manage employee records</div>
+      </div>
 
-        {/* wrapped in curly{} braces,used map fn to access all the data */}
+      <div className={style.grid}>
+        {data.map((eachData) => (
+          <div className={style.empCard} key={eachData.id}>
+            <div className={style.empHead}>
+              <div>
+                <div className={style.empName}>{eachData.name}</div>
+                <div className={style.empCompany}>{eachData.company}</div>
+              </div>
+              <div className={style.empMeta}>#{eachData.id}</div>
+            </div>
 
-        {data.map((eachData) => {
-          return (
-            <>
-              <tbody>
-                <tr>
-                  <th scope="row">{eachData.id}</th>
-                  <td>{eachData.name}</td>
-                  <td>{eachData.salary}</td>
-                  <td>{eachData.company}</td>
-                  <td>
-                    <Link to="/update">
-                      <button className="btnE" onClick={()=>storeData(eachData.id,eachData.name,eachData.salary,eachData.company)}>Edit{" "}</button>
-                    </Link>
-                  </td>
-                  <td>
-                    <button
-                      className="btnD"
-                      onClick={() => handleDelete(eachData.id)}
-                    >
-                      delete
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </>
-          );
-        })}
-      </table>
+            <div style={{marginTop:6, color:'#cbd5e1'}}>Salary: <strong style={{color:'#e6eef6'}}>₹{eachData.salary}</strong></div>
+
+            <div className={style.actionsSmall}>
+              <Link to="/update" onClick={()=>storeData(eachData.id,eachData.name,eachData.salary,eachData.company)}>
+                <button className={style.btnEdit}>Edit</button>
+              </Link>
+              <button className={style.btnDelete} onClick={() => handleDelete(eachData.id)}>Delete</button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

@@ -1,62 +1,85 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import style from "./create.module.css";
-import { useState } from "react";
 import axios from "axios";
-
 import { useNavigate } from "react-router-dom";
 
 const Update = () => {
-const [id,setId]=useState(0)
-const [name,setName]=useState("")
-const [salary,setSalary]=useState("")
-const [company,setCompany]=useState("")
+  const [id, setId] = useState(0);
+  const [name, setName] = useState("");
+  const [salary, setSalary] = useState("");
+  const [company, setCompany] = useState("");
 
-// let idData=(e)=>{
-//   setId(e.target.value)
-// }
-let nameData = (e) => {
-  setName(e.target.value);
-};
-let salaryData = (e) => {
-  setSalary(e.target.value);
-};
-let companyData = (e) => {
-  setCompany(e.target.value);
-};
+  useEffect(() => {
+    setId(localStorage.getItem("id"));
+    setName(localStorage.getItem("name") || "");
+    setSalary(localStorage.getItem("salary") || "");
+    setCompany(localStorage.getItem("company") || "");
+  }, []);
 
-useEffect(()=>{
-  setId(localStorage.getItem("id"))
-  setName(localStorage.getItem("name"))
-  setSalary(localStorage.getItem("salary"))
-  setCompany(localStorage.getItem("company")) 
-},[]);
+  const navigate = useNavigate();
 
-const nevigate=useNavigate();
+  const handleUpdate = (e) => {
+    e.preventDefault();
+    let payload = { name: name, salary: salary, company: company };
+    axios
+      .put(
+        `https://6997f6a8d66520f95f162512.mockapi.io/api/v1/crud-operation/` + id,
+        payload
+      )
+      .then(() => {
+        navigate("/read");
+      });
+  };
 
-const handleUpdate=(e)=>{
-  e.preventDefault();
-  console.log("id...",id);
-  let payload = {name: name, salary: salary, company: company };
-  axios.put(`https://64eed0f7219b3e2873c384fb.mockapi.io/api/crud-operation/`+id,
-    payload
-  ).then(()=>{
-    nevigate("/read")
-  })
-};
   return (
-    <div id={style.myForm}>
-      <form>
-        <h2>Update Page</h2>
-        <label>NAME</label>
-        <input type="text" placeholder="Enter Name" value={name} onChange={nameData}/>
-        <br />
-        <label>SALARY</label>
-        <input type="number" placeholder="Enter Salary" value={salary} onChange={salaryData}/>
-        <br />
-        <label>COMPANY</label>
-        <input type="text" placeholder="Enter Company Name" value={company} onChange={companyData}/> <br />
-        <button type="submit" onClick={handleUpdate} >Update</button>
-      </form>
+    <div className={style.container}>
+      <div className={style.card}>
+        <div className={style.title}>Update Employee</div>
+        <div className={style.subtitle}>Modify the fields and save changes</div>
+
+        <form onSubmit={handleUpdate}>
+          <div className={style.field}>
+            <label className={style.label}>NAME</label>
+            <input
+              className={style.input}
+              type="text"
+              placeholder="Enter name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className={style.field}>
+            <label className={style.label}>SALARY</label>
+            <input
+              className={style.input}
+              type="number"
+              placeholder="Enter salary"
+              value={salary}
+              onChange={(e) => setSalary(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className={style.field}>
+            <label className={style.label}>COMPANY</label>
+            <input
+              className={style.input}
+              type="text"
+              placeholder="Enter company"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className={style.actions}>
+            <button type="button" className={`${style.btn} ${style.btnSecondary}`} onClick={()=>navigate('/read')}>Cancel</button>
+            <button type="submit" className={`${style.btn} ${style.btnPrimary}`}>Update</button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };
