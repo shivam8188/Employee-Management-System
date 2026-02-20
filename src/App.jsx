@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Create from "./Components/Create";
 import Read from "./Components/Read";
 import Update from "./Components/Update";
-import "./app.css"
+import "./App.css"
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 
